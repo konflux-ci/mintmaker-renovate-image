@@ -23,7 +23,7 @@ ARG RENOVATE_REVISION=ec477de4af06c09b9c673d840eeccb50975f45d3
 # https://github.com/konflux-ci/rpm-lockfile-prototype/tags
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=konflux-ci/rpm-lockfile-prototype versioning=semver
-ARG RPM_LOCKFILE_PROTOTYPE_VERSION=0.30.1
+ARG RPM_LOCKFILE_PROTOTYPE_VERSION=0.31.0
 
 # Version for the refresh-rpm-lockfiles executable from
 # https://github.com/konflux-ci/refresh-rpm-lockfiles/tags
