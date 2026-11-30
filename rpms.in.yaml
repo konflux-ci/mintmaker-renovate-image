@@ -1,0 +1,27 @@
+---
+# IMPORTANT: The list of packages here must be in-sync with the list of packages in Dockerfile
+packages:
+  - subscription-manager-rhsm-certificates
+  - git
+  - openssl
+  - python3.12
+  - python3.12-pip
+  - python3-dnf
+  - ruby
+  - golang
+  - skopeo 
+  - jq
+  - xz
+  - tar
+  - zip 
+  - unzip
+  - java-21-openjdk-devel
+  - which
+  - libpq-devel 
+  - krb5-devel 
+  - crun
+contentOrigin:
+  repofiles:
+    - ./ubi.repo
+arches:
+  - x86_64
