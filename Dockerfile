@@ -49,6 +49,12 @@ ARG PIPELINE_MIGRATION_TOOL_VERSION=0.9.0
 # renovate: datasource=github-tags depName=mikefarah/yq versioning=semver
 ARG YQ_VERSION=4.54.3
 
+# Version for crane from
+# https://github.com/google/go-containerregistry/releases
+# Do not remove the following line, renovate uses it to propose version updates
+# renovate: datasource=github-releases depName=google/go-containerregistry versioning=semver
+ARG CRANE_VERSION=0.22.1
+
 # NodeJS version used for Renovate, has to satisfy the version
 # specified in Renovate's package.json
 ARG NODEJS_VERSION=24.22.1
@@ -157,6 +163,9 @@ RUN curl -L -o /tmp/helmv3.tar.gz https://get.helm.sh/helm-v${HELM_V3_VERSION}-l
 
 # Install yq
 RUN curl -L https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64 -o /usr/bin/yq && chmod +x /usr/bin/yq
+
+# Install crane
+RUN curl -L https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz -o /tmp/go-containerregistry.tar.gz && tar xzf /tmp/go-containerregistry.tar.gz -C /usr/bin crane && rm -f /tmp/go-containerregistry.tar.gz
 
 # Install nodejs
 RUN curl -o node-v${NODEJS_VERSION}-linux-x64.tar.xz https://nodejs.org/dist/v${NODEJS_VERSION}/node-v${NODEJS_VERSION}-linux-x64.tar.xz
