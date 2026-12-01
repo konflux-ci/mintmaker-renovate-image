@@ -1,0 +1,53 @@
+---
+# Hermeto "generic" fetcher lockfile.
+#
+# Prefetched files land at /cachi2/output/deps/generic/<filename> and are
+# COPY/cp-ed into the image by the Dockerfile (replacing the curl steps).
+#
+# IMPORTANT: versions here must stay in sync with the matching ARG in the
+# Dockerfile. Renovate updates the Dockerfile ARGs but does NOT touch this
+# file, so bump download_url + checksum here whenever an ARG changes:
+#   helm   -> ARG HELM_V3_VERSION
+#   node   -> ARG NODEJS_VERSION
+#   gradle -> ARG GRADLE_VERSION
+#   yq     -> ARG YQ_VERSION
+#   sbt    -> ARG SBT_VERSION
+#
+# Only the "obvious" static single-URL downloads are listed here. The
+# self-downloading installers (clojure, lein), the dynamically-resolved
+# CPython builds (install-python.sh), rustup and pyenv are deliberately
+# left out and handled separately.
+metadata:
+  version: "1.0"
+artifacts:
+  # helm (HELM_V3_VERSION=4.3.2)
+  - download_url: "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz"
+    checksum: "sha256:d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983"
+    filename: "helm-v4.3.2-linux-amd64.tar.gz"
+
+  # nodejs (NODEJS_VERSION=24.22.1)
+  - download_url: "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz"
+    checksum: "sha256:6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6"
+    filename: "node.tar.xz"
+
+  # gradle (GRADLE_VERSION=9.9.2) -- zip, not tar, but a plain static download
+  - download_url: "https://services.gradle.org/distributions/gradle-9.9.2-bin.zip"
+    checksum: "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+    filename: "gradle.zip"
+
+  # sbt (SBT_VERSION=1.13.1)
+  - download_url: "https://github.com/sbt/sbt/releases/download/v1.13.1/sbt-1.13.1.tgz"
+    checksum: "sha256:4a20e36c1642b6d5be34ef641d2ed6c8c0d464e6145283730d5566716e4083be"
+    filename: "sbt.tgz"
+
+  # yq (YQ_VERSION=4.54.3) -- single static binary
+  - download_url: "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64"
+    checksum: "sha256:129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973"
+    filename: "yq_linux_amd64.tar.gz"
+
+  # pyenv (v2.8.15)
+  - download_url: "https://github.com/pyenv/pyenv/archive/refs/tags/v2.8.15.tar.gz"
+    checksum: "sha256:85546cbdaa5f4431d98b6412e359ab2abb28f7d94df56bba35240b59c3b111f3"
+    filename: "pyenv.tar.gz"
+
+"
