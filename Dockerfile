@@ -115,6 +115,9 @@ ARG SBT_VERSION=1.13.1
 # renovate: datasource=github-tags depName=technomancy/leiningen
 ARG LEININGEN_VERSION=2.13.0
 
+ARG HERMETO_DIR=/cachi2/output/deps/
+
+
 # Support multiple Go versions
 ENV GOTOOLCHAIN=auto
 
@@ -155,35 +158,30 @@ RUN microdnf update -y && \
 
 
 # Install helmv3
-RUN curl -L -o /tmp/helmv3.tar.gz https://get.helm.sh/helm-v${HELM_V3_VERSION}-linux-amd64.tar.gz && tar xvzf /tmp/helmv3.tar.gz -C /tmp; mv /tmp/linux-amd64/helm /usr/bin/helm && rm -f /tmp/helmv3.tar.gz && rm -rf /tmp/linux-amd64
+RUN tar xvzf ${HERMETO_DIR}/generic/helm.tar.gz -C /tmp; mv /tmp/linux-amd64/helm /usr/bin/helm && rm -f /tmp/helmv3.tar.gz && rm -rf /tmp/linux-amd64
 
 # Install yq
-RUN curl -L https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64 -o /usr/bin/yq && chmod +x /usr/bin/yq
+RUN mv ${HERMETO_DIR}/generic/yq_linux_amd64 /usr/bin/yq && chmod +x /usr/bin/yq
 
-# Install nodejs
-RUN curl -o node-v${NODEJS_VERSION}-linux-x64.tar.xz https://nodejs.org/dist/v${NODEJS_VERSION}/node-v${NODEJS_VERSION}-linux-x64.tar.xz
-RUN tar xf node-v${NODEJS_VERSION}-linux-x64.tar.xz && \
-    mv node-v${NODEJS_VERSION}-linux-x64/bin/* /bin/ && \
-    mv node-v${NODEJS_VERSION}-linux-x64/include/* /include/ && \
-    mv node-v${NODEJS_VERSION}-linux-x64/lib/* /lib/ && \
-    rm -fr node-v${NODEJS_VERSION}-linux-x64 && \
-    rm -f node-v${NODEJS_VERSION}-linux-x64.tar.xz
+# Install nodejs 
+RUN tar xf ${HERMETO_DIR}/generic/node.tar.gz -C /opt/nodejs&& \
+    mv /opt/nodejs/bin/* /bin/ && \
+    mv /opt/nodejs/include/* /include/ && \
+    mv /opt/nodejs/lib/* /lib/ && \
+    rm -fr /opt/nodejs/nodejs
 
 # Install gradle
-RUN curl -Lo gradle.zip https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip && \
-    mkdir /opt/gradle-${GRADLE_VERSION} && unzip -d /opt/gradle-${GRADLE_VERSION} gradle.zip && \
-    rm gradle.zip && \
-    ln -s /opt/gradle-${GRADLE_VERSION}/gradle-${GRADLE_VERSION}/bin/gradle /usr/bin/gradle
+RUN mkdir /opt/gradle && unzip -d /opt/gradle ${HERMETO_DIR}/generic/gradle.zip && mv /opt/gradle/gradle-*/* /opt/gradle/ && rm -rf /opt/gradle/gradle-*/
+RUN ln -s /opt/gradle/gradle/bin/gradle /usr/bin/gradle
 
 # Install Clojure
 RUN curl -Lo install-clojure.sh https://github.com/clojure/brew-install/releases/download/${CLOJURE_VERSION}/linux-install.sh && \
     chmod +x install-clojure.sh && ./install-clojure.sh && rm install-clojure.sh
 
 # Install sbt
-RUN curl -Lo sbt.tgz https://github.com/sbt/sbt/releases/download/v${SBT_VERSION}/sbt-${SBT_VERSION}.tgz && \
-    mkdir /opt/sbt-v${SBT_VERSION} && tar xf sbt.tgz -C /opt/sbt-v${SBT_VERSION} && \
-    rm sbt.tgz && \
-    ln -s /opt/sbt-v${SBT_VERSION}/sbt/bin/sbt /usr/bin/sbt
+RUN mkdir /opt/sbt && tar xf ${HERMETO_DIR}/generic/sbt.tgz -C /opt/sbt && \
+    rm ${HERMETO_DIR}/generic/sbt.tgz && \
+    ln -s /opt/sbt/sbt/bin/sbt /usr/bin/sbt
 
 # Install Lieningen
 RUN curl -Lo /usr/bin/lein https://raw.githubusercontent.com/technomancy/leiningen/stable/bin/lein && chmod +x /usr/bin/lein
@@ -213,7 +211,8 @@ RUN pipx install --python python3.12 poetry==${POETRY_VERSION} pdm==${PDM_VERSIO
     && rm -fr ~/.cache/pipx && pip3.12 cache purge
 
 # Install pyenv
-RUN curl https://pyenv.run | sh
+RUN mkdir -p ~/.pyenv && \
+    tar -xf ${HERMETO_DIR}/generic/pyenv.tar.gz -C ~/.pyenv --strip-components=1
 RUN echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile && \
     echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.profile && \
     echo 'eval "$(pyenv init -)"' >> ~/.profile

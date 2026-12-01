@@ -20,12 +20,12 @@ artifacts:
   # helm (HELM_V3_VERSION=4.3.2)
   - download_url: "https://get.helm.sh/helm-v4.3.2-linux-amd64.tar.gz"
     checksum: "sha256:d1c0278d46beab79582d7e50f5b3dc206944ba8e577cde618513fd07daa53983"
-    filename: "helm-v4.3.2-linux-amd64.tar.gz"
+    filename: "helm.tar.gz"
 
   # nodejs (NODEJS_VERSION=24.22.1)
   - download_url: "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz"
     checksum: "sha256:6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6"
-    filename: "node.tar.xz"
+    filename: "node.tar.gz"
 
   # gradle (GRADLE_VERSION=9.9.2) -- zip, not tar, but a plain static download
   - download_url: "https://services.gradle.org/distributions/gradle-9.9.2-bin.zip"
@@ -40,7 +40,7 @@ artifacts:
   # yq (YQ_VERSION=4.54.3) -- single static binary
   - download_url: "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_amd64"
     checksum: "sha256:129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973"
-    filename: "yq_linux_amd64.tar.gz"
+    filename: "yq_linux_amd64"
 
   # pyenv (v2.8.15)
   - download_url: "https://github.com/pyenv/pyenv/archive/refs/tags/v2.8.15.tar.gz"
