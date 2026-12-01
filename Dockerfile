@@ -188,7 +188,7 @@ RUN curl -Lo /usr/bin/lein https://raw.githubusercontent.com/technomancy/leining
 
 # Add renovate user and switch to it
 RUN useradd -lms /bin/bash -u 1001 -g 0 renovate
-RUN mkdir -p /home/renovate/.cache /home/renovate/.local /home/renovate/.local/state/pdm /home/renovate/.rustup/tmp /home/renovate/.local/share/pnpm/.tools/pnpm /home/renovate/.cargo
+RUN mkdir -p /home/renovate/.cache /home/renovate/.local /home/renovate/.local/state/pdm /home/renovate/.local/share/pnpm/.tools/pnpm
 RUN chown -R 1001:0 /home/renovate && chmod -R 2775 /home/renovate
 
 WORKDIR /home/renovate
@@ -242,11 +242,7 @@ RUN go install -a github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@latest && go
 
 WORKDIR /home/renovate/renovate
 
-# Clone Renovate from the fork and checkout the specific commit that includes custom
-# features for RPM lockfile support and Red Hat Container/RPM vulnerability alerts
-RUN git clone --depth=1 --branch renovate-44-209-0 https://github.com/redhat-exd-rebuilds/renovate.git . \
-    && git fetch --depth 1 origin ${RENOVATE_REVISION} \
-    && git checkout ${RENOVATE_REVISION}
+COPY --chown=1001:0 tools/renovate/ ./
 
 # Replace package.json version for this build
 RUN sed -i "s/0.0.0-semantic-release/${RENOVATE_VERSION}/g" package.json
