@@ -101,7 +101,7 @@ ARG HELM_V3_VERSION=4.3.2
 
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=gradle/gradle
-ARG GRADLE_VERSION=9.9.2
+ARG GRADLE_VERSION=9.9.3
 
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=clojure/brew-install versioning=maven
