@@ -65,7 +65,7 @@ ARG BUN_VERSION=1.3.14
 
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=pypi depName=pipx
-ARG PIPX_VERSION=1.19.1
+ARG PIPX_VERSION=1.19.2
 
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=pypi depName=poetry
