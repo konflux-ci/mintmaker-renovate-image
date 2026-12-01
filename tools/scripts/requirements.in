@@ -1,0 +1,4 @@
+rpm-lockfile-prototype @ git+https://github.com/konflux-ci/rpm-lockfile-prototype@f00029d350e0960f09764d9ba1687546cad64325
+refresh-rpm-lockfiles @ git+https://github.com/konflux-ci/refresh-rpm-lockfiles@115e1203e398ef871cf884db44fa2fb50ba195ae
+update-artifacts-lockfile @ git+https://github.com/konflux-ci/update-artifacts-lockfile@600530d5f10005dc2c43500e5d063e922b31f26a
+pipeline-migration-tool @ git+https://github.com/konflux-ci/pipeline-migration-tool@dfef6ea16f09f8bd0cc5c169235c8cc925212049
