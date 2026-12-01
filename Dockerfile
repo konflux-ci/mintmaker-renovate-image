@@ -137,6 +137,8 @@ RUN microdnf update -y && \
         python3.12 \
         python3.12-pip \
         python3-dnf \
+        rust-toolset \
+        maven \
         ruby \
         golang \
         skopeo \
@@ -238,9 +240,6 @@ ENV PATH="${PATH}:/home/renovate/python3.11/bin:/home/renovate/python3.13/bin:/h
 
 # Install jsonnet-bundler
 RUN go install -a github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@latest && go clean -cache -modcache
-
-# Use rustup to install the latest Rust toolchain
-RUN curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh -s -- -y
 
 WORKDIR /home/renovate/renovate
 
