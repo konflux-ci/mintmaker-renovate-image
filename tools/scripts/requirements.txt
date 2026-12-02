@@ -215,7 +215,8 @@ packaging==26.3 \
     --hash=sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79 \
     --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
     # via pipeline-migration-tool
-pipeline-migration-tool @ git+https://github.com/konflux-ci/pipeline-migration-tool@dfef6ea16f09f8bd0cc5c169235c8cc925212049
+pipeline-migration-tool @ https://github.com/konflux-ci/pipeline-migration-tool/archive/dfef6ea16f09f8bd0cc5c169235c8cc925212049.tar.gz \
+    --hash=sha256:f6c5b72024d929bfc0e7b10f0ea766e1f49e7ed4aec0d8c607654d693c496dbe
     # via -r tools/scripts/requirements.in
 productmd==1.51 \
     --hash=sha256:53df4c3c9c4930d74313786319dbf1f7300640d3819d41f9edd832090d88305e \
@@ -306,7 +307,8 @@ referencing==0.37.0 \
     # via
     #   jsonschema
     #   jsonschema-specifications
-refresh-rpm-lockfiles @ git+https://github.com/konflux-ci/refresh-rpm-lockfiles@115e1203e398ef871cf884db44fa2fb50ba195ae
+refresh-rpm-lockfiles @ https://github.com/konflux-ci/refresh-rpm-lockfiles/archive/115e1203e398ef871cf884db44fa2fb50ba195ae.tar.gz \
+    --hash=sha256:b92c971883d022baed550108b26f15730a3fa3f50d09b9cad949965da017007d
     # via -r tools/scripts/requirements.in
 requests==2.34.2 \
     --hash=sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0 \
@@ -448,7 +450,8 @@ rpds-py==2026.9.1 \
     # via
     #   jsonschema
     #   referencing
-rpm-lockfile-prototype @ git+https://github.com/konflux-ci/rpm-lockfile-prototype@f00029d350e0960f09764d9ba1687546cad64325
+rpm-lockfile-prototype @ https://github.com/konflux-ci/rpm-lockfile-prototype/archive/f00029d350e0960f09764d9ba1687546cad64325.tar.gz \
+    --hash=sha256:6222bdb69785a2c70b2cb713cb758d768de35a5d43402ef66aa4ad6f5f4b35c9
     # via -r tools/scripts/requirements.in
 ruamel-yaml==0.19.1 \
     --hash=sha256:27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93 \
@@ -460,7 +463,8 @@ typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
     --hash=sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5
     # via referencing
-update-artifacts-lockfile @ git+https://github.com/konflux-ci/update-artifacts-lockfile@600530d5f10005dc2c43500e5d063e922b31f26a
+update-artifacts-lockfile @ https://github.com/konflux-ci/update-artifacts-lockfile/archive/600530d5f10005dc2c43500e5d063e922b31f26a.tar.gz \
+    --hash=sha256:b63fda6f2997a18e91d999e4bf401288e4e795da0188a14488f28af2c0b5b987
     # via -r tools/scripts/requirements.in
 urllib3==2.8.0 \
     --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
