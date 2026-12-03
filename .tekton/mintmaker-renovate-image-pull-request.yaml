@@ -28,6 +28,27 @@ spec:
     value: 5d
   - name: dockerfile
     value: Dockerfile
+  - name: hermetic
+    value: "true"
+  - name: prefetch-input
+    value: | 
+      [
+        {"type":"rpm","path":"."},
+        {"type":"generic","path":"."},
+        {"type":"gomod","path":"tools/jsonnet-bundler"},
+        {"type":"pnpm","path":"tools/renovate"},
+        {"type":"pip","path":"tools/hashin"},
+        {"type":"pip","path":"tools/hatch"},
+        {"type":"pip","path":"tools/pdm"},
+        {"type":"pip","path":"tools/pipenv"},
+        {"type":"pip","path":"tools/pip-tools"},
+        {"type":"pip","path":"tools/pipx"},
+        {"type":"pip","path":"tools/poetry","binary":{},"requirements_build_files":[]},
+        {"type":"pip","path":"tools/scripts"},
+        {"type":"npm","path":"tools/pnpm"},
+        {"type":"npm","path":"tools/yarn"},
+        {"type":"npm","path":"tools/bun"}
+      ]
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while reducing network traffic.

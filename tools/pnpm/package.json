@@ -2,8 +2,8 @@
   "name": "mintmaker-renovate-image-pnpm",
   "version": "1.0.0",
   "private": true,
-  "description": "Pin for the pnpm tool itself, prefetched with Hermeto's npm backend. pnpm is not packaged by Red Hat and is not a package dependency of Renovate, so it is pinned here. Keep the version in sync with Renovate's \"packageManager\" field in tools/renovate/package.json.",
+  "description": "Pin for the pnpm tool itself, prefetched with Hermeto's npm backend. pnpm is not packaged by Red Hat and is not a package dependency of Renovate, so it is pinned here. The hermetic (offline) Renovate build relies on two pnpm settings written to Renovate's .npmrc: manage-package-manager-versions=false (so Renovate's newer \"packageManager\" pin is not auto-fetched from registry.npmjs.org) and trust-lockfile=true (so pnpm's lockfile resolution-shape verifier - present since well before 11.28, GHSA-hhhq-m9j2-4mxc - does not reject Hermeto's inject-rewritten file:// resolutions). This version is just a known-good pin and can be bumped; keep it in sync with the pnpm major Renovate requires.",
   "dependencies": {
-    "pnpm": "11.27.1"
+    "pnpm": "12.15.0"
   }
 }

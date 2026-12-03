@@ -42,6 +42,18 @@ artifacts:
     checksum: "sha256:129534601871538efe0ba4c5e62a34fb1d5f469bcb975c4fddeb467d82974973"
     filename: "yq_linux_amd64"
 
+  # uv -- standalone static binary (avoids the Rust/uv_build sdist build under Hermeto)
+  # renovate: datasource=github-releases depName=astral-sh/uv
+  - download_url: "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
+    checksum: "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+    filename: "uv.tar.gz"
+
+  # hatch -- standalone binary (avoids pulling uv/maturin via pip)
+  # renovate: datasource=github-releases depName=pypa/hatch
+  - download_url: "https://github.com/pypa/hatch/releases/download/hatch-v1.18.2/hatch-dist-x86_64-unknown-linux-gnu.tar.gz"
+    checksum: "sha256:6332720cb55222e76cfb907c459f7893797abfdea2ed3bbed4b6ab82d1878d4a"
+    filename: "hatch.tar.gz"
+
   # pyenv (v2.8.15)
   - download_url: "https://github.com/pyenv/pyenv/archive/refs/tags/v2.8.15.tar.gz"
     checksum: "sha256:85546cbdaa5f4431d98b6412e359ab2abb28f7d94df56bba35240b59c3b111f3"

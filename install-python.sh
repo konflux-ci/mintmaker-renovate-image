@@ -5,7 +5,7 @@ if [ "$#" -ne 1 ]; then
     exit 1
 fi
 PYTHON_VERSION=$1
-SRC="/cachi2/output/deps/generic/python-${PYTHON_VERSION}.tar.gz"
+SRC="${HERMETO_DIR:-/cachi2/output/deps}/generic/python-${PYTHON_VERSION}.tar.gz"
 
 mkdir "${HOME}/python${PYTHON_VERSION}"
 tar xf "${SRC}" -C "${HOME}/python${PYTHON_VERSION}"
