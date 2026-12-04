@@ -55,10 +55,6 @@ ARG YQ_VERSION=4.54.3
 # renovate: datasource=github-releases depName=google/go-containerregistry versioning=semver
 ARG CRANE_VERSION=0.22.1
 
-# NodeJS version used for Renovate, has to satisfy the version
-# specified in Renovate's package.json
-ARG NODEJS_VERSION=24.22.1
-
 ARG PNPM_VERSION=11.25.0
 
 # Do not remove the following line, renovate uses it to propose version updates
@@ -146,6 +142,13 @@ RUN microdnf update -y && \
         which \
         libpq-devel \
         krb5-devel \
+        gcc-c++
+        maven
+        nodejs
+        nodejs24
+        nodejs24-devel
+        python3.14
+        rust-toolset
         crun && \
     microdnf clean all
 
@@ -158,15 +161,6 @@ RUN curl -L https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_
 
 # Install crane
 RUN curl -L https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz -o /tmp/go-containerregistry.tar.gz && tar xzf /tmp/go-containerregistry.tar.gz -C /usr/bin crane && rm -f /tmp/go-containerregistry.tar.gz
-
-# Install nodejs
-RUN curl -o node-v${NODEJS_VERSION}-linux-x64.tar.xz https://nodejs.org/dist/v${NODEJS_VERSION}/node-v${NODEJS_VERSION}-linux-x64.tar.xz
-RUN tar xf node-v${NODEJS_VERSION}-linux-x64.tar.xz && \
-    mv node-v${NODEJS_VERSION}-linux-x64/bin/* /bin/ && \
-    mv node-v${NODEJS_VERSION}-linux-x64/include/* /include/ && \
-    mv node-v${NODEJS_VERSION}-linux-x64/lib/* /lib/ && \
-    rm -fr node-v${NODEJS_VERSION}-linux-x64 && \
-    rm -f node-v${NODEJS_VERSION}-linux-x64.tar.xz
 
 # Install gradle
 RUN curl -Lo gradle.zip https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip && \
@@ -216,7 +210,6 @@ COPY install-python.sh /home/renovate/install-python.sh
 # Download prebuilt CPython
 RUN ./install-python.sh 3.11
 RUN ./install-python.sh 3.13
-RUN ./install-python.sh 3.14
 RUN ./install-python.sh 3.15
 
 # Ensure Python requests library uses system root certificates
@@ -232,9 +225,6 @@ ENV PATH="${PATH}:/home/renovate/python3.11/bin:/home/renovate/python3.13/bin:/h
 
 # Install jsonnet-bundler
 RUN go install -a github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@latest && go clean -cache -modcache
-
-# Use rustup to install the latest Rust toolchain
-RUN curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh -s -- -y
 
 WORKDIR /home/renovate/renovate
 
