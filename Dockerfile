@@ -205,9 +205,9 @@ RUN echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile && \
 COPY install-python.sh /home/renovate/install-python.sh
 
 # Download prebuilt CPython
-RUN ./install-python.sh 3.11
-RUN ./install-python.sh 3.13
-RUN ./install-python.sh 3.15
+# RUN ./install-python.sh 3.11
+# RUN ./install-python.sh 3.13
+# RUN ./install-python.sh 3.15
 
 # Ensure Python requests library uses system root certificates
 # Particularly important for Python virtual environments

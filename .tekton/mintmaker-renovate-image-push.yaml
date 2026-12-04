@@ -25,6 +25,14 @@ spec:
     value: quay.io/redhat-user-workloads/konflux-mintmaker-tenant/mintmaker-renovate-image/mintmaker-renovate-image:{{revision}}
   - name: dockerfile
     value: Dockerfile
+  - name: prefetch-input
+    value: |
+      [
+        {"type":"rpm","path":"."},
+        {"type":"pnpm","path":"tools/renovate"}
+      ]
+  - name: enable-package-registry-proxy
+    value: 'false'
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while reducing network traffic.
@@ -169,7 +177,7 @@ spec:
         - name: name
           value: prefetch-dependencies
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies:0.12.1@sha256:b688fab7632e30a1a51250452e900adc123e5cb1d545d397bc12ccb13c0a4cfe
+          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies-oci-ta@sha256:b57b0a2d0a017db019e2312e11298b317e0e943dd0a1dae008c5bf29f8c90a22
         - name: kind
           value: task
         resolver: bundles

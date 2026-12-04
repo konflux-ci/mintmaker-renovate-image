@@ -28,6 +28,14 @@ spec:
     value: 5d
   - name: dockerfile
     value: Dockerfile
+  - name: prefetch-input
+    value: |
+      [
+        {"type":"rpm","path":"."},
+        {"type":"pnpm","path":"tools/renovate"}
+      ]
+  - name: enable-package-registry-proxy
+    value: 'true'
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while reducing network traffic.
@@ -172,6 +180,14 @@ spec:
         value: $(params.prefetch-input)
       - name: enable-package-registry-proxy
         value: $(params.enable-package-registry-proxy)
+      - name: config-file-content
+        value: |
+          http:
+            read_timeout: 10800
+            max_retries: 10
+          runtime:
+            concurrency_limit: 2
+            subprocess_timeout: 10800
       runAfter:
       - clone-repository
       taskRef:
@@ -179,7 +195,7 @@ spec:
         - name: name
           value: prefetch-dependencies
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies:0.12.1@sha256:b688fab7632e30a1a51250452e900adc123e5cb1d545d397bc12ccb13c0a4cfe
+          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies@sha256:3f379f22459ec467676872addb0c51d95d1188d11cae5196de84c2dab2ebee5c
         - name: kind
           value: task
         resolver: bundles
