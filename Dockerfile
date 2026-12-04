@@ -139,13 +139,13 @@ RUN microdnf update -y && \
         which \
         libpq-devel \
         krb5-devel \
-        gcc-c++
-        maven
-        nodejs
-        nodejs24
-        nodejs24-devel
-        python3.14
-        rust-toolset
+        gcc-c++ \
+        maven \
+        nodejs \
+        nodejs24 \
+        nodejs24-devel \
+        python3.14 \
+        rust-toolset \
         crun && \
     microdnf clean all
 
