@@ -16,9 +16,6 @@ COPY LICENSE /licenses/LICENSE
 # is to differentiate the rpm lockfile enabled fork
 ARG RENOVATE_VERSION=44.209.0-rpm
 
-# Specific git commit hash from the redhat-exd-rebuilds/renovate fork
-ARG RENOVATE_REVISION=ec477de4af06c09b9c673d840eeccb50975f45d3
-
 # Version for the rpm-lockfile-prototype executable from
 # https://github.com/konflux-ci/rpm-lockfile-prototype/tags
 # Do not remove the following line, renovate uses it to propose version updates
@@ -228,11 +225,7 @@ RUN go install -a github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@latest && go
 
 WORKDIR /home/renovate/renovate
 
-# Clone Renovate from the fork and checkout the specific commit that includes custom
-# features for RPM lockfile support and Red Hat Container/RPM vulnerability alerts
-RUN git clone --depth=1 --branch renovate-44-209-0 https://github.com/redhat-exd-rebuilds/renovate.git . \
-    && git fetch --depth 1 origin ${RENOVATE_REVISION} \
-    && git checkout ${RENOVATE_REVISION}
+COPY --chown=1001:0 tools/renovate ./
 
 # Replace package.json version for this build
 RUN sed -i "s/0.0.0-semantic-release/${RENOVATE_VERSION}/g" package.json
