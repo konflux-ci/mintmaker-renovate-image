@@ -104,16 +104,8 @@ ARG HELM_V3_VERSION=4.3.2
 ARG GRADLE_VERSION=9.9.3
 
 # Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=clojure/brew-install versioning=maven
-ARG CLOJURE_VERSION=1.12.6.1673
-
-# Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=sbt/sbt
 ARG SBT_VERSION=1.13.1
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=technomancy/leiningen
-ARG LEININGEN_VERSION=2.13.0
 
 # Support multiple Go versions
 ENV GOTOOLCHAIN=auto
@@ -173,18 +165,11 @@ RUN curl -Lo gradle.zip https://services.gradle.org/distributions/gradle-${GRADL
     rm gradle.zip && \
     ln -s /opt/gradle-${GRADLE_VERSION}/gradle-${GRADLE_VERSION}/bin/gradle /usr/bin/gradle
 
-# Install Clojure
-RUN curl -Lo install-clojure.sh https://github.com/clojure/brew-install/releases/download/${CLOJURE_VERSION}/linux-install.sh && \
-    chmod +x install-clojure.sh && ./install-clojure.sh && rm install-clojure.sh
-
 # Install sbt
 RUN curl -Lo sbt.tgz https://github.com/sbt/sbt/releases/download/v${SBT_VERSION}/sbt-${SBT_VERSION}.tgz && \
     mkdir /opt/sbt-v${SBT_VERSION} && tar xf sbt.tgz -C /opt/sbt-v${SBT_VERSION} && \
     rm sbt.tgz && \
     ln -s /opt/sbt-v${SBT_VERSION}/sbt/bin/sbt /usr/bin/sbt
-
-# Install Lieningen
-RUN curl -Lo /usr/bin/lein https://raw.githubusercontent.com/technomancy/leiningen/stable/bin/lein && chmod +x /usr/bin/lein
 
 # Add renovate user and switch to it
 RUN useradd -lms /bin/bash -u 1001 -g 0 renovate
