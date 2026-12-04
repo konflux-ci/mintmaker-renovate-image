@@ -16,9 +16,6 @@ COPY LICENSE /licenses/LICENSE
 # is to differentiate the rpm lockfile enabled fork
 ARG RENOVATE_VERSION=44.209.0-rpm
 
-# Specific git commit hash from the redhat-exd-rebuilds/renovate fork
-ARG RENOVATE_REVISION=ec477de4af06c09b9c673d840eeccb50975f45d3
-
 # Version for the rpm-lockfile-prototype executable from
 # https://github.com/konflux-ci/rpm-lockfile-prototype/tags
 # Do not remove the following line, renovate uses it to propose version updates
@@ -48,10 +45,6 @@ ARG PIPELINE_MIGRATION_TOOL_VERSION=0.9.0
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=mikefarah/yq versioning=semver
 ARG YQ_VERSION=4.54.3
-
-# NodeJS version used for Renovate, has to satisfy the version
-# specified in Renovate's package.json
-ARG NODEJS_VERSION=24.22.1
 
 ARG PNPM_VERSION=11.25.0
 
@@ -140,6 +133,13 @@ RUN microdnf update -y && \
         which \
         libpq-devel \
         krb5-devel \
+        gcc-c++ \
+        maven \
+        nodejs \
+        nodejs24 \
+        nodejs24-devel \
+        python3.14 \
+        rust-toolset \
         crun && \
     microdnf clean all
 
@@ -149,15 +149,6 @@ RUN curl -L -o /tmp/helmv3.tar.gz https://get.helm.sh/helm-v${HELM_V3_VERSION}-l
 
 # Install yq
 RUN curl -L https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64 -o /usr/bin/yq && chmod +x /usr/bin/yq
-
-# Install nodejs
-RUN curl -o node-v${NODEJS_VERSION}-linux-x64.tar.xz https://nodejs.org/dist/v${NODEJS_VERSION}/node-v${NODEJS_VERSION}-linux-x64.tar.xz
-RUN tar xf node-v${NODEJS_VERSION}-linux-x64.tar.xz && \
-    mv node-v${NODEJS_VERSION}-linux-x64/bin/* /bin/ && \
-    mv node-v${NODEJS_VERSION}-linux-x64/include/* /include/ && \
-    mv node-v${NODEJS_VERSION}-linux-x64/lib/* /lib/ && \
-    rm -fr node-v${NODEJS_VERSION}-linux-x64 && \
-    rm -f node-v${NODEJS_VERSION}-linux-x64.tar.xz
 
 # Install gradle
 RUN curl -Lo gradle.zip https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip && \
@@ -205,10 +196,9 @@ RUN echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile && \
 COPY install-python.sh /home/renovate/install-python.sh
 
 # Download prebuilt CPython
-RUN ./install-python.sh 3.11
-RUN ./install-python.sh 3.13
-RUN ./install-python.sh 3.14
-RUN ./install-python.sh 3.15
+# RUN ./install-python.sh 3.11
+# RUN ./install-python.sh 3.13
+# RUN ./install-python.sh 3.15
 
 # Ensure Python requests library uses system root certificates
 # Particularly important for Python virtual environments
@@ -224,16 +214,9 @@ ENV PATH="${PATH}:/home/renovate/python3.11/bin:/home/renovate/python3.13/bin:/h
 # Install jsonnet-bundler
 RUN go install -a github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@latest && go clean -cache -modcache
 
-# Use rustup to install the latest Rust toolchain
-RUN curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh -s -- -y
-
 WORKDIR /home/renovate/renovate
 
-# Clone Renovate from the fork and checkout the specific commit that includes custom
-# features for RPM lockfile support and Red Hat Container/RPM vulnerability alerts
-RUN git clone --depth=1 --branch renovate-44-209-0 https://github.com/redhat-exd-rebuilds/renovate.git . \
-    && git fetch --depth 1 origin ${RENOVATE_REVISION} \
-    && git checkout ${RENOVATE_REVISION}
+COPY --chown=1001:0 tools/renovate ./
 
 # Replace package.json version for this build
 RUN sed -i "s/0.0.0-semantic-release/${RENOVATE_VERSION}/g" package.json
