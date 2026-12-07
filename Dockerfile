@@ -111,7 +111,7 @@ ARG GRADLE_VERSION=9.9.3
 
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=sbt/sbt
-ARG SBT_VERSION=1.13.1
+ARG SBT_VERSION=2.1.2
 
 # Support multiple Go versions
 ENV GOTOOLCHAIN=auto
