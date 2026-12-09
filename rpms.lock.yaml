@@ -641,13 +641,13 @@ arches:
     name: jsr-305
     evr: 3.0.2-17.el10
     sourcerpm: jsr-305-3.0.2-17.el10.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.22.1.el10_3.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-headers-6.12.0-264.24.1.el10_3.x86_64.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
-    size: 3604509
-    checksum: sha256:395e8878f60267e90eb4dde543202fe9d95a5dc7909e49907766e2d88824dff2
+    size: 3611797
+    checksum: sha256:ca1116371b3ad9c6bff73c98d929de754c0d6a971635a2ab42e8d9af688dee23
     name: kernel-headers
-    evr: 6.12.0-264.22.1.el10_3
-    sourcerpm: kernel-6.12.0-264.22.1.el10_3.src.rpm
+    evr: 6.12.0-264.24.1.el10_3
+    sourcerpm: kernel-6.12.0-264.24.1.el10_3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/appstream/os/Packages/k/kernel-srpm-macros-1.0-29.el10.noarch.rpm
     repoid: ubi-10-for-x86_64-appstream-rpms
     size: 15292

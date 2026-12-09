@@ -25,6 +25,7 @@ packages:
   - maven
   - nodejs
   - nodejs24
+  - nodejs24-npm
   - nodejs24-devel
   - python3.14
   - rust-toolset
