@@ -31,7 +31,7 @@ ARG HERMETO_DIR=/cachi2/output/deps
 # PYENV_ROOT is also set in ~/.profile, but the file isn't always read
 ENV PYENV_ROOT="/home/renovate/.pyenv"
 
-RUN -- network=none microdnf update -y && \
+RUN microdnf update -y && \
     microdnf install -y \
         subscription-manager-rhsm-certificates \
         git \
@@ -73,13 +73,11 @@ RUN cp ${HERMETO_DIR}/generic/go-containerregistry.tar.gz /tmp/go-containerregis
 
 # Install gradle
 RUN mkdir /opt/gradle && unzip -d /opt/gradle ${HERMETO_DIR}/generic/gradle.zip && mv /opt/gradle/gradle-*/* /opt/gradle/ && rm -rf /opt/gradle/gradle-*/
-RUN ln -s /opt/gradle/gradle/bin/gradle /usr/bin/gradle
+RUN ln -s /opt/gradle/bin/gradle /usr/bin/gradle
 
 # Install sbt
 RUN mkdir /opt/sbt && tar xf ${HERMETO_DIR}/generic/sbt.tgz -C /opt/sbt && \
     ln -s /opt/sbt/sbt/bin/sbt /usr/bin/sbt
-
-COPY --chown=1001:0 hermeto.env /tmp/hermeto.env
 
 # Install jsonnet-bundler
 COPY tools/jsonnet-bundler/go.mod tools/jsonnet-bundler/go.sum /tmp/jsonnet-bundler/
@@ -182,20 +180,17 @@ RUN pnpm_config_pm_on_fail=ignore npm_config_manage_package_manager_versions=fal
 # (tools/konflux-tools). rpm-lockfile-prototype uses --system-site-packages so it
 # can import the system's python3-dnf package at runtime.
 COPY --chown=1001:0 tools/rpm-lockfile-prototype /tmp/rpm-lockfile-prototype
-RUN \
-    export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
+RUN export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
     pipx install --python python3.12 --system-site-packages /tmp/rpm-lockfile-prototype && \
     rm -rf /tmp/rpm-lockfile-prototype ~/.cache/pipx && pip3.12 cache purge
 
 COPY --chown=1001:0 tools/refresh-rpm-lockfiles /tmp/refresh-rpm-lockfiles
-RUN \
-    export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
+RUN export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
     pipx install --python python3.12 /tmp/refresh-rpm-lockfiles && \
     rm -rf /tmp/refresh-rpm-lockfiles ~/.cache/pipx && pip3.12 cache purge
 
 COPY --chown=1001:0 tools/update-artifacts-lockfile /tmp/update-artifacts-lockfile
-RUN \
-    export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
+RUN export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
     pipx install --python python3.12 /tmp/update-artifacts-lockfile && \
     rm -rf /tmp/update-artifacts-lockfile ~/.cache/pipx && pip3.12 cache purge
 

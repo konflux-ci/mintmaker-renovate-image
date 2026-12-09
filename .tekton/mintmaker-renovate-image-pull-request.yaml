@@ -31,7 +31,18 @@ spec:
   - name: hermetic
     value: "true"
   - name: prefetch-input
-    value: '[{"type":"rpm","path":"."}, {"type":"pnpm","path":"tools/renovate"}]'
+    value: |
+      [
+        {"type":"rpm","path":"."}, 
+        {"type":"gomod","path":"tools/jsonnet-bundler"}, 
+        {"type":"npm","path":"tools/pnpm"}, 
+        {"type":"npm","path":"tools/bun"}, 
+        {"type":"npm","path":"tools/yarn"}, 
+        {"type":"pnpm","path":"tools/renovate"}, 
+        {"type":"generic","path":"."}, 
+        {"type":"pip","path":"tools/konflux-tools","requirements_files": ["requirements.txt"], "requirements_build_files": ["requirements-build.txt"], "binary": {"py_version": 312}}, 
+        {"type":"pip","path":"tools/python-tools","requirements_files": ["requirements.txt"], "requirements_build_files": ["requirements-build.txt"], "binary": { "packages": ":all:", "py_version": 312}}
+      ]
   - name: enable-package-registry-proxy
     value: "true"
   pipelineSpec:
