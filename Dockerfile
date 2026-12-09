@@ -16,96 +16,6 @@ COPY LICENSE /licenses/LICENSE
 # is to differentiate the rpm lockfile enabled fork
 ARG RENOVATE_VERSION=44.209.0-rpm
 
-# Version for the rpm-lockfile-prototype executable from
-# https://github.com/konflux-ci/rpm-lockfile-prototype/tags
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=konflux-ci/rpm-lockfile-prototype versioning=semver
-ARG RPM_LOCKFILE_PROTOTYPE_VERSION=0.31.0
-
-# Version for the refresh-rpm-lockfiles executable from
-# https://github.com/konflux-ci/refresh-rpm-lockfiles/tags
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=konflux-ci/refresh-rpm-lockfiles versioning=semver
-ARG REFRESH_RPM_LOCKFILES_VERSION=0.1.4
-
-# Version for the update-artifacts-lockfile executable from
-# https://github.com/konflux-ci/update-artifacts-lockfile/tags
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=konflux-ci/update-artifacts-lockfile versioning=semver
-ARG UPDATE_ARTIFACTS_LOCKFILE_VERSION=0.2.0
-
-# Version for the pipeline-migration-tool from
-# https://github.com/konflux-ci/pipeline-migration-tool/tags
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=konflux-ci/pipeline-migration-tool versioning=semver
-ARG PIPELINE_MIGRATION_TOOL_VERSION=0.10.0
-
-# Version for the yq from
-# https://github.com/mikefarah/yq/tags
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=mikefarah/yq versioning=semver
-ARG YQ_VERSION=4.54.3
-
-# Version for crane from
-# https://github.com/google/go-containerregistry/releases
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-releases depName=google/go-containerregistry versioning=semver
-ARG CRANE_VERSION=0.22.1
-
-ARG PNPM_VERSION=11.25.0
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=npm depName=yarn
-ARG YARN_VERSION=1.22.22
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=npm depName=bun
-ARG BUN_VERSION=1.3.14
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=pipx
-ARG PIPX_VERSION=1.19.2
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=poetry
-ARG POETRY_VERSION=2.5.2
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=pdm
-ARG PDM_VERSION=2.29.8
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=pipenv
-ARG PIPENV_VERSION=2026.12.4
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=hashin
-ARG HASHIN_VERSION=1.0.5
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=uv
-ARG UV_VERSION=0.13.12
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=hatch
-ARG HATCH_VERSION=1.18.2
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=pypi depName=pip-tools
-ARG PIP_TOOLS_VERSION=7.7.0
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=helm/helm
-ARG HELM_V3_VERSION=4.3.2
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=gradle/gradle
-ARG GRADLE_VERSION=9.9.3
-
-# Do not remove the following line, renovate uses it to propose version updates
-# renovate: datasource=github-tags depName=sbt/sbt
-ARG SBT_VERSION=2.1.2
-
 # Support multiple Go versions
 ENV GOTOOLCHAIN=auto
 
@@ -117,10 +27,11 @@ ENV NODE_OPTIONS="--use-openssl-ca --max-old-space-size=2816"
 
 ENV LANG=C.UTF-8
 
+ARG HERMETO_DIR=/cachi2/output/deps
 # PYENV_ROOT is also set in ~/.profile, but the file isn't always read
 ENV PYENV_ROOT="/home/renovate/.pyenv"
 
-RUN microdnf update -y && \
+RUN -- network=none microdnf update -y && \
     microdnf install -y \
         subscription-manager-rhsm-certificates \
         git \
@@ -143,6 +54,7 @@ RUN microdnf update -y && \
         maven \
         nodejs \
         nodejs24 \
+        nodejs24-npm \
         nodejs24-devel \
         python3.14 \
         rust-toolset \
@@ -151,26 +63,31 @@ RUN microdnf update -y && \
 
 
 # Install helmv3
-RUN curl -L -o /tmp/helmv3.tar.gz https://get.helm.sh/helm-v${HELM_V3_VERSION}-linux-amd64.tar.gz && tar xvzf /tmp/helmv3.tar.gz -C /tmp; mv /tmp/linux-amd64/helm /usr/bin/helm && rm -f /tmp/helmv3.tar.gz && rm -rf /tmp/linux-amd64
+RUN tar xvzf ${HERMETO_DIR}/generic/helm.tar.gz -C /tmp; mv /tmp/linux-amd64/helm /usr/bin/helm && rm -f /tmp/helmv3.tar.gz && rm -rf /tmp/linux-amd64
 
 # Install yq
-RUN curl -L https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_linux_amd64 -o /usr/bin/yq && chmod +x /usr/bin/yq
+RUN cp ${HERMETO_DIR}/generic/yq_linux_amd64 /usr/bin/yq && chmod +x /usr/bin/yq
 
 # Install crane
-RUN curl -L https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz -o /tmp/go-containerregistry.tar.gz && tar xzf /tmp/go-containerregistry.tar.gz -C /usr/bin crane && rm -f /tmp/go-containerregistry.tar.gz
+RUN cp ${HERMETO_DIR}/generic/go-containerregistry.tar.gz /tmp/go-containerregistry.tar.gz && tar xzf /tmp/go-containerregistry.tar.gz -C /usr/bin crane && rm -f /tmp/go-containerregistry.tar.gz
 
 # Install gradle
-RUN curl -Lo gradle.zip https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip && \
-    mkdir /opt/gradle-${GRADLE_VERSION} && unzip -d /opt/gradle-${GRADLE_VERSION} gradle.zip && \
-    rm gradle.zip && \
-    ln -s /opt/gradle-${GRADLE_VERSION}/gradle-${GRADLE_VERSION}/bin/gradle /usr/bin/gradle
+RUN mkdir /opt/gradle && unzip -d /opt/gradle ${HERMETO_DIR}/generic/gradle.zip && mv /opt/gradle/gradle-*/* /opt/gradle/ && rm -rf /opt/gradle/gradle-*/
+RUN ln -s /opt/gradle/gradle/bin/gradle /usr/bin/gradle
 
 # Install sbt
-RUN curl -Lo sbt.tgz https://github.com/sbt/sbt/releases/download/v${SBT_VERSION}/sbt-${SBT_VERSION}.tgz && \
-    mkdir /opt/sbt-v${SBT_VERSION} && tar xf sbt.tgz -C /opt/sbt-v${SBT_VERSION} && \
-    rm sbt.tgz && \
-    ln -s /opt/sbt-v${SBT_VERSION}/sbt/bin/sbt /usr/bin/sbt
+RUN mkdir /opt/sbt && tar xf ${HERMETO_DIR}/generic/sbt.tgz -C /opt/sbt && \
+    ln -s /opt/sbt/sbt/bin/sbt /usr/bin/sbt
 
+COPY --chown=1001:0 hermeto.env /tmp/hermeto.env
+
+# Install jsonnet-bundler
+COPY tools/jsonnet-bundler/go.mod tools/jsonnet-bundler/go.sum /tmp/jsonnet-bundler/
+RUN \
+    export GOBIN=/usr/local/bin && \
+    go -C /tmp/jsonnet-bundler install -trimpath --mod=readonly github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb && \
+    rm -rf /tmp/jsonnet-bundler && \
+    jb --version
 # Add renovate user and switch to it
 RUN useradd -lms /bin/bash -u 1001 -g 0 renovate
 RUN mkdir -p /home/renovate/.cache /home/renovate/.local /home/renovate/.local/state/pdm /home/renovate/.rustup/tmp /home/renovate/.local/share/pnpm/.tools/pnpm /home/renovate/.cargo
@@ -184,19 +101,40 @@ USER 1001
 #   ~/node_modules/.bin for renovate
 ENV PATH="/home/renovate/.local/bin:/home/renovate/node_modules/.bin:/home/renovate/go/bin:/home/renovate/.pyenv/bin:/home/renovate/.cargo/bin:/tmp/renovate/cache/others/go/bin:${PATH}"
 
-# Install package managers
-RUN npm install pnpm@${PNPM_VERSION} yarn@${YARN_VERSION} bun@${BUN_VERSION} && npm cache clean --force
+# Install package managers (offline, from Hermeto npm prefetch)
+COPY --chown=1001:0 tools/pnpm /home/renovate/tools/pnpm
+COPY --chown=1001:0 tools/yarn /home/renovate/tools/yarn
+COPY --chown=1001:0 tools/bun /home/renovate/tools/bun
+RUN  mkdir -p /home/renovate/.local/bin && \
+    npm-24 ci --offline --prefix /home/renovate/tools/pnpm && \
+    npm-24 ci --offline --prefix /home/renovate/tools/yarn && \
+    npm-24 ci --offline --prefix /home/renovate/tools/bun && \
+    ln -s /home/renovate/tools/pnpm/node_modules/.bin/pnpm /home/renovate/.local/bin/pnpm && \
+    ln -s /home/renovate/tools/pnpm/node_modules/.bin/pnpx /home/renovate/.local/bin/pnpx && \
+    ln -s /home/renovate/tools/yarn/node_modules/.bin/yarn /home/renovate/.local/bin/yarn && \
+    ln -s /home/renovate/tools/bun/node_modules/.bin/bun /home/renovate/.local/bin/bun && \
+    npm cache clean --force
 
 # Use virtualenv isolation to avoid dependency issues with other global packages
-RUN pip3.12 install --user pipx==${PIPX_VERSION} && pip3.12 cache purge
-RUN pipx install --python python3.12 poetry==${POETRY_VERSION} pdm==${PDM_VERSION} pipenv==${PIPENV_VERSION} \
-    hashin==${HASHIN_VERSION} uv==${UV_VERSION} hatch==${HATCH_VERSION} pip-tools==${PIP_TOOLS_VERSION} \
-    git+https://github.com/konflux-ci/pipeline-migration-tool.git@v${PIPELINE_MIGRATION_TOOL_VERSION}\
+RUN  pip3.12 install --user pipx && pip3.12 cache purge
+RUN  pipx install --python python3.12 poetry pdm pipenv \
+    hashin uv hatch pip-tools \ 
     && pipx inject hashin certifi\
     && rm -fr ~/.cache/pipx && pip3.12 cache purge
+    
+# Install pipeline-migration-tool offline from its vendored submodule source.
+# Build and runtime dependencies are prefetched by Hermeto (tools/konflux-tools).
+COPY --chown=1001:0 tools/pipeline-migration-tool /tmp/pipeline-migration-tool
+# pipx uses uv as its backend; uv ignores PIP_* vars, so point it at the Hermeto
+# prefetch with its own UV_* vars for offline build isolation + install.
+RUN \
+    export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
+    pipx install --python python3.12 /tmp/pipeline-migration-tool && \
+    rm -rf /tmp/pipeline-migration-tool ~/.cache/pipx && pip3.12 cache purge
 
 # Install pyenv
-RUN curl https://pyenv.run | sh
+RUN mkdir -p ~/.pyenv && \
+    tar -xf ${HERMETO_DIR}/generic/pyenv.tar.gz -C ~/.pyenv --strip-components=1
 RUN echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile && \
     echo 'command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.profile && \
     echo 'eval "$(pyenv init -)"' >> ~/.profile
@@ -205,10 +143,13 @@ RUN echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile && \
 COPY install-python.sh /home/renovate/install-python.sh
 
 # Download prebuilt CPython
-# RUN ./install-python.sh 3.11
-# RUN ./install-python.sh 3.13
-# RUN ./install-python.sh 3.15
+# Download prebuilt CPython
+RUN HERMETO_DIR=${HERMETO_DIR} ./install-python.sh 3.11
+RUN HERMETO_DIR=${HERMETO_DIR} ./install-python.sh 3.13
+RUN HERMETO_DIR=${HERMETO_DIR} ./install-python.sh 3.14
+RUN HERMETO_DIR=${HERMETO_DIR} ./install-python.sh 3.15
 
+ENV PATH="${PATH}:/home/renovate/python3.11/bin:/home/renovate/python3.13/bin:/home/renovate/python3.14/bin:/home/renovate/python3.15/bin"
 # Ensure Python requests library uses system root certificates
 # Particularly important for Python virtual environments
 ENV REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt
@@ -217,11 +158,10 @@ ENV REQUESTS_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt
 ENV SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
 ENV SSL_CERT_DIR=/etc/pki/tls/certs
 
-# Update paths
-ENV PATH="${PATH}:/home/renovate/python3.11/bin:/home/renovate/python3.13/bin:/home/renovate/python3.14/bin:/home/renovate/python3.15/bin"
-
-# Install jsonnet-bundler
-RUN go install -a github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@latest && go clean -cache -modcache
+# Make sure renovate user has access to nodejs24 and npm24
+RUN mkdir -p /home/renovate/.local/node && \
+    ln -sf /usr/bin/node-24 /home/renovate/.local/bin/node && \
+    ln -sf /usr/bin/npm-24 /home/renovate/.local/bin/npm
 
 WORKDIR /home/renovate/renovate
 
@@ -230,20 +170,33 @@ COPY --chown=1001:0 tools/renovate ./
 # Replace package.json version for this build
 RUN sed -i "s/0.0.0-semantic-release/${RENOVATE_VERSION}/g" package.json
 # Install project dependencies, build and install Renovate
-RUN pnpm install && pnpm build \
+RUN pnpm_config_pm_on_fail=ignore npm_config_manage_package_manager_versions=false pnpm install --offline \
+    && pnpm build \
     && PNPM_HOME=/home/renovate/.local pnpm add -g . \
     && pnpm prune --prod --ignore-scripts \
     && pnpm store prune \
     && npm cache clean --force
 
-# Run pipx install with the --system-site-packages so rpm-lockfile-prototype can use the system's python3-dnf package
-RUN pipx install --python python3.12 git+https://github.com/konflux-ci/rpm-lockfile-prototype.git@v${RPM_LOCKFILE_PROTOTYPE_VERSION} --system-site-packages && \
-    rm -fr ~/.cache/pipx && pip3.12 cache purge
+# Install the remaining konflux-ci tools offline from their vendored submodule
+# sources. Build and runtime dependencies are prefetched by Hermeto
+# (tools/konflux-tools). rpm-lockfile-prototype uses --system-site-packages so it
+# can import the system's python3-dnf package at runtime.
+COPY --chown=1001:0 tools/rpm-lockfile-prototype /tmp/rpm-lockfile-prototype
+RUN \
+    export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
+    pipx install --python python3.12 --system-site-packages /tmp/rpm-lockfile-prototype && \
+    rm -rf /tmp/rpm-lockfile-prototype ~/.cache/pipx && pip3.12 cache purge
 
-RUN pipx install --python python3.12 git+https://github.com/konflux-ci/refresh-rpm-lockfiles.git@v${REFRESH_RPM_LOCKFILES_VERSION} && \
-    rm -fr ~/.cache/pipx && pip3.12 cache purge
+COPY --chown=1001:0 tools/refresh-rpm-lockfiles /tmp/refresh-rpm-lockfiles
+RUN \
+    export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
+    pipx install --python python3.12 /tmp/refresh-rpm-lockfiles && \
+    rm -rf /tmp/refresh-rpm-lockfiles ~/.cache/pipx && pip3.12 cache purge
 
-RUN pipx install --python python3.12 git+https://github.com/konflux-ci/update-artifacts-lockfile.git@v${UPDATE_ARTIFACTS_LOCKFILE_VERSION} && \
-    rm -fr ~/.cache/pipx && pip3.12 cache purge
+COPY --chown=1001:0 tools/update-artifacts-lockfile /tmp/update-artifacts-lockfile
+RUN \
+    export UV_OFFLINE=1 UV_FIND_LINKS="${HERMETO_DIR}/pip" UV_LINK_MODE=copy && \
+    pipx install --python python3.12 /tmp/update-artifacts-lockfile && \
+    rm -rf /tmp/update-artifacts-lockfile ~/.cache/pipx && pip3.12 cache purge
 
 WORKDIR /workspace
