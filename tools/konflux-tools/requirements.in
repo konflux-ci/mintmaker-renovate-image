@@ -1,0 +1,10 @@
+# Runtime dependencies for the konflux-ci tools installed from git submodules:
+#   tools/rpm-lockfile-prototype, tools/pipeline-migration-tool,
+#   tools/refresh-rpm-lockfiles, tools/update-artifacts-lockfile
+# The tools themselves are built from their submodule source at image build time,
+# so they are excluded from the compiled output (--no-emit-package); only their
+# transitive dependencies are prefetched by hermeto here.
+rpm-lockfile-prototype @ file:./tools/rpm-lockfile-prototype
+pipeline-migration-tool @ file:./tools/pipeline-migration-tool
+refresh-rpm-lockfiles @ file:./tools/refresh-rpm-lockfiles
+update-artifacts-lockfile @ file:./tools/update-artifacts-lockfile
