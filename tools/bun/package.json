@@ -1,0 +1,9 @@
+{
+  "name": "renovate-image-bun",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pin for the bun tool itself, prefetched with Hermeto's npm backend. bun is not packaged by Red Hat and is not a package dependency of Renovate, so it is pinned here. Keep the version in sync with Renovate's \"packageManager\" field in tools/renovate/package.json.",
+  "dependencies": {
+    "bun": "1.3.14"
+  }
+}

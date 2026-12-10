@@ -1,0 +1,9 @@
+{
+  "name": "renovate-image-yarn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pin for the yarn tool itself, prefetched with Hermeto's npm backend. yarn is not packaged by Red Hat and is not a package dependency of Renovate, so it is pinned here. Keep the version in sync with Renovate's \"packageManager\" field in tools/renovate/package.json.",
+  "dependencies": {
+    "yarn": "1.22.22"
+  }
+}

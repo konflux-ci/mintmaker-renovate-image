@@ -1,0 +1,16 @@
+[submodule "renovate"]
+	path = tools/renovate
+	url = https://github.com/redhat-exd-rebuilds/renovate.git
+	branch = renovate-44-209-0
+[submodule "tools/rpm-lockfile-prototype"]
+	path = tools/rpm-lockfile-prototype
+	url = https://github.com/konflux-ci/rpm-lockfile-prototype.git
+[submodule "tools/pipeline-migration-tool"]
+	path = tools/pipeline-migration-tool
+	url = https://github.com/konflux-ci/pipeline-migration-tool.git
+[submodule "tools/refresh-rpm-lockfiles"]
+	path = tools/refresh-rpm-lockfiles
+	url = https://github.com/konflux-ci/refresh-rpm-lockfiles.git
+[submodule "tools/update-artifacts-lockfile"]
+	path = tools/update-artifacts-lockfile
+	url = https://github.com/konflux-ci/update-artifacts-lockfile.git
