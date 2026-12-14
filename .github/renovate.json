@@ -4,24 +4,92 @@
     "helpers:pinGitHubActionDigestsToSemver"
   ],
   "dependencyDashboard": true,
+  "git-submodules": {
+    "enabled": true
+  },
   "tekton": {
     "enabled": true,
     "automergeType": "pr",
     "automerge": true,
     "platformAutomerge": true
   },
+  "rpm": {
+    "enabled": true
+  },
+  "pip-compile": {
+    "enabled": false
+  },
+  "pip_requirements": {
+    "managerFilePatterns": [
+      "/^tools/python-tools/requirements\\.in$/"
+    ]
+  },
+  "ignorePaths": [
+    "tools/renovate/**",
+    "tools/rpm-lockfile-prototype/**",
+    "tools/pipeline-migration-tool/**",
+    "tools/refresh-rpm-lockfiles/**",
+    "tools/update-artifacts-lockfile/**",
+    "tools/konflux-tools/requirements.in",
+    "tools/konflux-tools/requirements.txt",
+    "tools/konflux-tools/requirements-build.txt",
+    "tools/python-tools/requirements.txt",
+    "tools/python-tools/requirements-build.txt"
+  ],
   "packageRules": [
     {
+      "description": "Renovate fork submodule: tracked on its own PR; the fork's release branch and ARG RENOVATE_VERSION / tools/renovate package.json are updated together",
       "matchManagers": [
-        "custom.regex"
+        "git-submodules"
       ],
-      "matchDatasources": [
-        "pypi"
+      "matchDepNames": [
+        "tools/renovate"
+      ],
+      "groupName": "renovate fork"
+    },
+    {
+      "description": "Group konflux-ci tool submodule bumps (regenerate tools/konflux-tools lockfiles afterwards, see README)",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "tools/rpm-lockfile-prototype",
+        "tools/pipeline-migration-tool",
+        "tools/refresh-rpm-lockfiles",
+        "tools/update-artifacts-lockfile"
+      ],
+      "groupName": "konflux-ci tools"
+    },
+    {
+      "description": "Group the standalone package-manager tool pins (pnpm, yarn, bun); keep in sync with Renovate's packageManager field",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "tools/pnpm/**",
+        "tools/yarn/**",
+        "tools/bun/**"
+      ],
+      "groupName": "package manager tools"
+    },
+    {
+      "description": "Group the pipx-installed Python managers (tools/python-tools/requirements.in); regenerate the compiled lockfiles afterwards, see README",
+      "matchManagers": [
+        "pip_requirements"
       ],
       "groupName": "All Python Dependencies"
     },
     {
-      "matchManagers": ["github-actions"],
+      "description": "Group the jsonnet-bundler Go module",
+      "matchManagers": [
+        "gomod"
+      ],
+      "groupName": "jsonnet-bundler"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "github actions"
     },
     {
@@ -44,26 +112,40 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "Bump single-version generic binaries in artifacts.lock.yaml. Checksums are NOT updated by Renovate; regenerate them with update-artifacts-lockfile (see artifacts.lock.yaml header / README)",
       "managerFilePatterns": [
-        "/^Dockerfile$/"
+        "/^artifacts\\.lock\\.yaml$/"
       ],
       "matchStrings": [
-        "ARG RENOVATE_REVISION=(?<currentDigest>.*?)\\n"
-      ],
-      "currentValueTemplate": "renovate-44-209-0",
-      "depNameTemplate": "redhat-exd-rebuilds/renovate",
-      "packageNameTemplate": "https://github.com/redhat-exd-rebuilds/renovate",
-      "datasourceTemplate": "git-refs"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>\\S+))?\\s+- download_url: \"[^\"]*?(?<currentValue>\\d+\\.\\d+\\.\\d+)[^\"]*\""
+      ]
     },
     {
-      "managerFilePatterns": [
-        "/^Dockerfile$/"
-      ],
       "customType": "regex",
-      "description": "Update dependency versions in the Dockerfile",
+      "description": "Bump Node.js in artifacts.lock.yaml (version appears twice in the URL, so the whole URL is rebuilt)",
+      "managerFilePatterns": [
+        "/^artifacts\\.lock\\.yaml$/"
+      ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>[a-z-]+?) depName=(?<depName>.+?)(?: versioning=(?<versioning>[a-z-]+?))?\\s(?:ENV|ARG) .+?_VERSION=(?<currentValue>.+?)\\s"
-      ]
+        "- download_url: \"https://nodejs\\.org/dist/v(?<currentValue>[^/\"]+)/node-v[^\"]+\""
+      ],
+      "autoReplaceStringTemplate": "- download_url: \"https://nodejs.org/dist/v{{{newValue}}}/node-v{{{newValue}}}-linux-x64.tar.xz\"",
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version"
+    },
+    {
+      "customType": "regex",
+      "description": "Bump sbt in artifacts.lock.yaml (version appears twice in the URL, so the whole URL is rebuilt)",
+      "managerFilePatterns": [
+        "/^artifacts\\.lock\\.yaml$/"
+      ],
+      "matchStrings": [
+        "- download_url: \"https://github\\.com/sbt/sbt/releases/download/v(?<currentValue>[^/\"]+)/sbt-[^\"]+\""
+      ],
+      "autoReplaceStringTemplate": "- download_url: \"https://github.com/sbt/sbt/releases/download/v{{{newValue}}}/sbt-{{{newValue}}}.tgz\"",
+      "depNameTemplate": "sbt/sbt",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$"
     },
     {
       "managerFilePatterns": [
