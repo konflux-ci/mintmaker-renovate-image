@@ -47,7 +47,7 @@ ARG PIPELINE_MIGRATION_TOOL_VERSION=0.10.0
 # https://github.com/mikefarah/yq/tags
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=mikefarah/yq versioning=semver
-ARG YQ_VERSION=4.54.3
+ARG YQ_VERSION=4.55.1
 
 # Version for crane from
 # https://github.com/google/go-containerregistry/releases
