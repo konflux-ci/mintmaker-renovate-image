@@ -107,7 +107,7 @@ ARG HELM_V3_VERSION=4.3.2
 
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=gradle/gradle
-ARG GRADLE_VERSION=9.9.3
+ARG GRADLE_VERSION=9.9.4
 
 # Do not remove the following line, renovate uses it to propose version updates
 # renovate: datasource=github-tags depName=sbt/sbt
